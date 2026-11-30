@@ -2,11 +2,30 @@ html {
   scroll-behavior: smooth;
 }
 
+@font-face {
+  font-family: "EB Garamond";
+  src: url("EbGaramondStatic/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.click {
+  text-decoration: underline;
+}
+
+.click:hover {
+  background-color: rgb(31, 32, 101);
+  color: white;
+}
+
 .text {
   top: 0;
   left: 0;
-  padding: 10px;
-  font-family: Helvetica, sans-serif;
+  padding-top: 40px;
+  padding-left: 50px;
+  padding-right: 50px;
+  font-family: "EB Garamond", sans-serif;
   font-size: 36px;
   line-height: 1.2;
   color: rgb(31, 32, 101);
@@ -16,7 +35,7 @@ html {
   top: 0;
   left: 0;
   padding: 10px;
-  font-family: Helvetica, sans-serif;
+  font-family: helvetica, serif;
   font-size: 20px;
   line-height: 1.2;
   color: rgb(31, 32, 101);
@@ -26,13 +45,13 @@ h2 {
   font-family: Helvetica, sans-serif;
   font-weight: 500;
   font-size: 40px;
-  color: rgb(0, 0, 0);
+  color: rgb(31, 32, 101);
 }
 
 p {
   font-family: Helvetica, sans-serif;
   font-size: 24px;
-  color: rgb(0, 0, 0);
+  color: rgb(31, 32, 101);
   line-height: 1.1;
   text-align: left;
   text-indent: 7%;

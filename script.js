@@ -85,6 +85,7 @@ function generate(model, context = [], length = 350) {
   return out.join(" ");
 }
 
+let stopGeneration = false;
 const wordDelay = 250;
 
 async function main() {
@@ -102,17 +103,16 @@ async function main() {
   const eulogy = generate(model, [firstWord, secondWord]).split(/\s+/);
   for (const word of eulogy) {
     await new Promise((resolve) => setTimeout(resolve, wordDelay));
-    textDiv.textContent += word + " ";
 
-    for (const word of eulogy) {
-      await new Promise((resolve) => setTimeout(resolve, wordDelay));
-      textDiv.textContent += word + " ";
-
-      window.scrollTo({
-        top: document.documentElement.scrollHeight,
-        behavior: "smooth",
-      });
+    while (stopGeneration) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
     }
+
+    textDiv.textContent += word + " ";
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "smooth",
+    });
   }
 }
 
@@ -122,12 +122,16 @@ if (document.readyState === "loading") {
   main();
 }
 
-function mouseIsPressed() {
-  //   console.log("mouse hath been clicked");
-  document.querySelectorAll(".info").forEach((element) => {
-    const isVisible = element.classList.toggle("display");
-    element.style.display = isVisible ? "block" : "none";
-  });
+function mouseIsPressed(event) {
+  if (!event.target.closest(".click")) {
+    stopGeneration = !stopGeneration;
+    return;
+  } else {
+    document.querySelectorAll(".info").forEach((element) => {
+      const isVisible = element.classList.toggle("display");
+      element.style.display = isVisible ? "block" : "none";
+    });
+  }
 }
 
 document.addEventListener("click", mouseIsPressed);
